@@ -5,4 +5,5 @@
 - [x] Filterable store and product details with unavailable checkout
 - [x] Original artwork exhibition preserving uploaded image
 - [x] Browser checks and relevant tests
-- [ ] Enquiry delivery — awaiting studio email and delivery connection; downloadable unsent drafts available meanwhile
+- [x] Studio email displayed and included in enquiry drafts
+- [ ] Automatic enquiry delivery — awaiting a verified sending domain and delivery connection; downloadable unsent drafts available meanwhile

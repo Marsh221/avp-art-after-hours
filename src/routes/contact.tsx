@@ -17,7 +17,7 @@ function Contact() {
   function prepare(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const content = `AVP PROJECT ENQUIRY\n\nName: ${data.get("name")}\nEmail: ${data.get("email")}\nProject: ${data.get("service")}\n\n${data.get("message")}\n`;
+    const content = `AVP PROJECT ENQUIRY\nTo: art.visionaryy@gmail.com\n\nName: ${data.get("name")}\nEmail: ${data.get("email")}\nProject: ${data.get("service")}\n\n${data.get("message")}\n`;
     const url = URL.createObjectURL(new Blob([content], { type: "text/plain" }));
     const a = document.createElement("a");
     a.href = url;
@@ -36,9 +36,14 @@ function Contact() {
           </PageIntro>
           <div className="border-t border-border pt-7">
             <span className="art-meta">PROJECT ENQUIRIES</span>
+            <p className="mt-4 break-all">
+              <a className="text-primary underline underline-offset-4" href="mailto:art.visionaryy@gmail.com">
+                art.visionaryy@gmail.com
+              </a>
+            </p>
             <p className="body-copy mt-4">
-              Studio contact details will be announced soon. You can prepare and download your
-              project enquiry below; it will not be sent yet.
+              Email the studio directly, or download your project enquiry and send it to the
+              address above. Downloading a draft does not send it.
             </p>
           </div>
         </div>
