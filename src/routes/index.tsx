@@ -19,7 +19,7 @@ function Index() {
         <img
           className="hero-art"
           src={heroImage}
-          alt="A luminous golden phoenix rises from a teal ocean"
+          alt="An ancient golden gateway glowing against a mysterious dark landscape"
           fetchPriority="high"
         />
         <div className="hero-content reveal">
