@@ -1,6 +1,6 @@
 const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
 
-export const heroImage = image("phoenix-closeup.webp");
+export const heroImage = image("gold-gateway.webp");
 export const sacredImage = image("sacred-language-of-hands.webp");
 
 export const collections = [
