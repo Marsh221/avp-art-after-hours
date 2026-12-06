@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep artwork and catalogue content in a shared browser-safe content module; gallery and storefront views consume the same records to avoid mismatched editions.
+- Use distinct TanStack content routes within the root shared navigation and footer; each leaf supplies its own metadata for direct visits and sharing.
+- Store image references as Lovable asset pointers and render the original exhibition image at its intrinsic aspect ratio; this keeps media external and preserves source integrity.
+- Until commerce and enquiry delivery are connected, disable checkout and offer an explicitly unsent downloadable enquiry; never simulate a transaction or delivery.

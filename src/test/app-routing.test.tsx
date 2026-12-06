@@ -14,4 +14,14 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("opens collection details independently of the collection overview", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/collections/dark-fantasy").at(-1)?.routeId).toBe("/collections_/$slug");
+  });
+
+  it("opens product details independently of the shop overview", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/shop/cosmic-art").at(-1)?.routeId).toBe("/shop_/$slug");
+  });
 });

@@ -9,6 +9,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        editorial:
+          "rounded-none bg-primary text-primary-foreground uppercase tracking-widest text-[9px] h-11 px-6 hover:bg-primary/85",
+        editorialOutline:
+          "rounded-none border border-border bg-transparent text-foreground uppercase tracking-widest text-[9px] h-11 px-6 hover:border-primary hover:text-primary",
+        filter:
+          "rounded-none border border-border text-muted-foreground text-[10px] hover:text-primary hover:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
