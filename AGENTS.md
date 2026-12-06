@@ -34,3 +34,4 @@ use the editor.
 - Use distinct TanStack content routes within the root shared navigation and footer; each leaf supplies its own metadata for direct visits and sharing.
 - Store image references as Lovable asset pointers and render the original exhibition image at its intrinsic aspect ratio; this keeps media external and preserves source integrity.
 - Until commerce and enquiry delivery are connected, disable checkout and offer an explicitly unsent downloadable enquiry; never simulate a transaction or delivery.
+- Serve the fixed catalogue ZIP from public/downloads with a same-origin download link; this keeps downloads reliable without browser ZIP dependencies.

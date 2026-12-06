@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, Download } from "lucide-react";
 import { collections, pageHead } from "@/lib/art-content";
 import { PageIntro } from "@/components/art-gallery";
+import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/collections_/$slug")({
   loader: ({ params }) => {
     const c = collections.find((c) => c.slug === params.slug);
@@ -35,6 +36,14 @@ function Collection() {
           <Link to="/shop/$slug" params={{ slug: c.slug }} className="editorial-link">
             View artwork details <ArrowUpRight className="size-4" />
           </Link>
+          <div className="mt-8">
+            <Button asChild variant="editorialOutline">
+              <a href="/downloads/avp-collection-catalogue.zip" download="avp-collection-catalogue.zip">
+                <Download /> Download catalogue ZIP
+              </a>
+            </Button>
+            <p className="text-muted-foreground text-sm mt-3">All six collection summaries · No artwork files</p>
+          </div>
         </div>
       </div>
     </main>

@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CollectionGrid, PageIntro } from "@/components/art-gallery";
 import { pageHead } from "@/lib/art-content";
+import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/collections")({
   head: () =>
     pageHead(
@@ -15,6 +17,14 @@ function Collections() {
       <PageIntro eyebrow="The AVP collections" title="Worlds worth getting lost in.">
         Six perspectives. One boundless imagination. Explore our curated visual worlds.
       </PageIntro>
+      <div className="mb-8">
+        <Button asChild variant="editorialOutline">
+          <a href="/downloads/avp-collection-catalogue.zip" download="avp-collection-catalogue.zip">
+            <Download /> Download catalogue ZIP
+          </a>
+        </Button>
+        <p className="text-muted-foreground text-sm mt-3">Collection titles and descriptions · No artwork files</p>
+      </div>
       <CollectionGrid />
     </main>
   );
