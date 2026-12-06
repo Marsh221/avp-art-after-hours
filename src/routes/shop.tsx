@@ -1,54 +1,32 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { PageIntro } from "@/components/art-gallery";
-import { collections, pageHead } from "@/lib/art-content";
+import { PayhipButton } from "@/components/site-shell";
+import { PAYHIP_STORE_URL, pageHead } from "@/lib/art-content";
 export const Route = createFileRoute("/shop")({
   head: () =>
     pageHead(
-      "The Digital Art Store",
-      "Browse AVP digital wallpaper packs, fantasy art, printable posters and exclusive digital collections.",
+      "Shop on Payhip",
+      "AVP digital editions, wallpapers and posters are sold through the official Art Visionary Pixel store on Payhip.",
     ),
   component: Shop,
 });
 function Shop() {
-  const [category, setCategory] = useState("All");
-  const products = collections.filter((c) => category === "All" || c.category === category);
   return (
     <main className="inner-page">
-      <PageIntro eyebrow="The collector's edit" title="Art for your world.">
-        Digital editions, expressive wallpapers and collectible visual worlds. The store is
-        preparing to open.
+      <PageIntro eyebrow="The official store" title="Our store lives on Payhip.">
+        Digital editions, wallpaper packs and printable posters are sold exclusively through the
+        AVP store on Payhip. Purchases, payments and downloads all happen there.
       </PageIntro>
-      <div className="filter-bar">
-        {["All", ...collections.map((c) => c.category)].map((c) => (
-          <Button
-            key={c}
-            variant="filter"
-            aria-pressed={category === c}
-            onClick={() => setCategory(c)}
-          >
-            {c}
-          </Button>
-        ))}
-      </div>
-      <div className="product-grid">
-        {products.map((c) => (
-          <Link key={c.slug} to="/shop/$slug" params={{ slug: c.slug }} className="art-card">
-            <div className="art-frame">
-              <img src={c.image} alt={c.title} loading="lazy" width="512" height="512" />
-            </div>
-            <h2 className="product-title">{c.title}</h2>
-            <div className="flex justify-between gap-3">
-              <span className="art-meta">{c.category.toUpperCase()}</span>
-              <ArrowUpRight className="size-4 text-primary shrink-0" />
-            </div>
-            <p className="text-xs text-muted-foreground mt-4">
-              Price to be announced · Coming soon
-            </p>
-          </Link>
-        ))}
+      <div className="flex flex-col items-start gap-4">
+        <PayhipButton />
+        <p className="text-sm text-muted-foreground">
+          {PAYHIP_STORE_URL
+            ? "Opens the Payhip store in a new tab."
+            : "The store link is coming soon. Nothing can be bought on this website."}
+        </p>
+        <Link to="/collections" className="editorial-link mt-4">
+          Browse the collections meanwhile
+        </Link>
       </div>
     </main>
   );

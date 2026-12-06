@@ -20,7 +20,7 @@ describe("App routing", () => {
     expect(router.matchRoutes("/collections/dark-fantasy").at(-1)?.routeId).toBe("/collections_/$slug");
   });
 
-  it("opens product details independently of the shop overview", () => {
+  it("keeps old product links routable so they can forward to the shop page", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/shop/cosmic-art").at(-1)?.routeId).toBe("/shop_/$slug");
   });

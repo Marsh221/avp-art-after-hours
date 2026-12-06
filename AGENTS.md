@@ -33,5 +33,6 @@ use the editor.
 - Keep artwork and catalogue content in a shared browser-safe content module; gallery and storefront views consume the same records to avoid mismatched editions.
 - Use distinct TanStack content routes within the root shared navigation and footer; each leaf supplies its own metadata for direct visits and sharing.
 - Store image references as Lovable asset pointers and render the original exhibition image at its intrinsic aspect ratio; this keeps media external and preserves source integrity.
-- Until commerce and enquiry delivery are connected, disable checkout and offer an explicitly unsent downloadable enquiry; never simulate a transaction or delivery.
+- Payhip is the sole store: shop CTAs link to PAYHIP_STORE_URL in src/lib/art-content.ts (disabled while empty); no on-site catalogue or checkout, so nothing can mislead buyers.
+- Contact uses a validated mailto to the studio email and says the visitor sends it; never claim the site delivered a message.
 - Serve the fixed catalogue ZIP from public/downloads with a same-origin download link; this keeps downloads reliable without browser ZIP dependencies.

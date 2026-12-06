@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { PAYHIP_STORE_URL } from "@/lib/art-content";
+
 const navigation = [
   { to: "/", label: "Home" },
   { to: "/explore", label: "Explore" },
@@ -22,6 +24,21 @@ export function Brand() {
     </Link>
   );
 }
+export function PayhipButton({ label = "Shop on Payhip" }: { label?: string }) {
+  if (!PAYHIP_STORE_URL)
+    return (
+      <Button variant="editorial" disabled title="The Payhip store link is coming soon">
+        {label} · SOON
+      </Button>
+    );
+  return (
+    <Button variant="editorial" asChild>
+      <a href={PAYHIP_STORE_URL} target="_blank" rel="noopener noreferrer">
+        {label} <ArrowUpRight />
+      </a>
+    </Button>
+  );
+}
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
@@ -36,11 +53,9 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <Button variant="editorial" asChild>
-            <Link to="/shop">
-              SHOP <ArrowUpRight />
-            </Link>
-          </Button>
+          <span className="hidden sm:inline-flex">
+            <PayhipButton label="SHOP ON PAYHIP" />
+          </span>
           <Button
             variant="ghost"
             size="icon"
@@ -70,11 +85,7 @@ export function SiteHeader() {
               {n.label}
             </Link>
           ))}
-          <Button variant="editorial" asChild>
-            <Link to="/shop" onClick={() => setOpen(false)}>
-              Visit the shop <ArrowUpRight />
-            </Link>
-          </Button>
+          <PayhipButton label="Shop on Payhip" />
         </nav>
       )}
     </>
@@ -93,6 +104,7 @@ export function SiteFooter() {
         <div className="footer-links">
           <Link to="/explore">Explore the art</Link>
           <Link to="/services">Creative services</Link>
+          <Link to="/shop">Shop on Payhip</Link>
           <Link to="/contact">
             Get in touch <ArrowUpRight className="inline size-3" />
           </Link>

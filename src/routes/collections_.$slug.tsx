@@ -33,8 +33,8 @@ function Collection() {
           <h2 className="font-display text-5xl mb-6">{c.title}</h2>
           <p className="body-copy">{c.description}</p>
           <p className="art-meta my-6">CONCEPT ART · AVP STUDIO</p>
-          <Link to="/shop/$slug" params={{ slug: c.slug }} className="editorial-link">
-            View artwork details <ArrowUpRight className="size-4" />
+          <Link to="/shop" className="editorial-link">
+            Find editions on Payhip <ArrowUpRight className="size-4" />
           </Link>
           <div className="mt-8">
             <Button asChild variant="editorialOutline">

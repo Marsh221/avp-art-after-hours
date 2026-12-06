@@ -7,4 +7,5 @@
 - [x] Browser checks and relevant tests
 - [x] Studio email displayed and included in enquiry drafts
 - [x] Catalogue ZIP download on collection pages and browser verification
-- [ ] Automatic enquiry delivery — awaiting a verified sending domain and delivery connection; downloadable unsent drafts available meanwhile
+- [x] Shop moved to Payhip links; contact form opens a pre-addressed email
+- [ ] Payhip storefront URL — awaiting the address from the owner (PAYHIP_STORE_URL)
