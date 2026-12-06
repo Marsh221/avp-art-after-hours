@@ -1,63 +1,59 @@
-import phoenix from "@/assets/phoenix.webp.asset.json";
-import fantasy from "@/assets/dark-fantasy.webp.asset.json";
-import myth from "@/assets/mythical-worlds.webp.asset.json";
-import cosmic from "@/assets/cosmic-art.webp.asset.json";
-import wallpaper from "@/assets/digital-wallpapers.webp.asset.json";
-import cinema from "@/assets/cinematic-creations.webp.asset.json";
-import surreal from "@/assets/surreal-art.webp.asset.json";
-import sacred from "@/assets/sacred-hands.png.asset.json";
-export const heroImage = phoenix.url;
-export const sacredImage = sacred.url;
+const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
+
+export const heroImage = image("phoenix-closeup.webp");
+export const sacredImage = image("sacred-language-of-hands.webp");
+
 export const collections = [
   {
     slug: "dark-fantasy",
     name: "Dark Fantasy",
-    image: fantasy.url,
-    title: "The Midnight Citadel",
-    description: "Gothic spires, moonlit kingdoms, and the beautiful unknown.",
+    image: image("gold-gateway.webp"),
+    title: "Beyond the Last Gate",
+    description: "Ancient stone, celestial fire, and a passage into the unknown.",
     category: "Fantasy art collections",
   },
   {
     slug: "mythical-worlds",
     name: "Mythical Worlds",
-    image: myth.url,
-    title: "Guardian of the Grove",
-    description: "Ancient spirits and impossible places, made tangible.",
+    image: image("phoenix-closeup.webp"),
+    title: "The Phoenix Awakens",
+    description: "A mythical creature reborn in living gold and flame.",
     category: "Exclusive digital collections",
   },
   {
     slug: "cosmic-art",
     name: "Cosmic Art",
-    image: cosmic.url,
-    title: "Orbit of the Infinite",
-    description: "A celestial study in light, scale, and quiet wonder.",
+    image: image("crimson-eye.webp"),
+    title: "The Crimson Observer",
+    description: "A cosmic sphere suspended between fire, shadow, and infinity.",
     category: "High-resolution artwork",
   },
   {
     slug: "digital-wallpapers",
     name: "Digital Wallpapers",
-    image: wallpaper.url,
-    title: "Liquid Reverie",
-    description: "Sculptural currents of silver and emerald for your everyday canvas.",
+    image: image("cosmic-orbit.webp"),
+    title: "Enter the Future",
+    description: "Surreal digital worlds and vivid visions for your everyday canvas.",
     category: "Digital wallpaper packs",
   },
   {
     slug: "cinematic-creations",
     name: "Cinematic Creations",
-    image: cinema.url,
-    title: "Beyond the Last Gate",
-    description: "A solitary journey through monumental worlds and golden light.",
+    image: image("red-wasteland.webp"),
+    title: "The Silent Expanse",
+    description: "A monumental red horizon shaped by distance, silence, and scale.",
     category: "Printable posters",
   },
   {
     slug: "surreal-art",
     name: "Surreal & Experimental Art",
-    image: surreal.url,
-    title: "A Mind Above the Sea",
-    description: "Familiar forms, unfamiliar realities. An invitation to see differently.",
+    image: image("glitch-portrait.webp"),
+    title: "A Mind in Fragments",
+    description: "A human silhouette dissolving into color, signal, and possibility.",
     category: "Phone and desktop bundles",
   },
 ];
+
 export const services = [
   "AI-assisted visual creation",
   "Graphic design & advertising creatives",
