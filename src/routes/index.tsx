@@ -19,7 +19,7 @@ function Index() {
         <img
           className="hero-art"
           src={heroImage}
-          alt="An ancient golden gateway glowing against a mysterious dark landscape"
+          alt="A crimson moon illuminating an ancient mountain temple"
           fetchPriority="high"
         />
         <div className="hero-content reveal">
@@ -52,8 +52,8 @@ function Index() {
           <ArrowDown className="size-3" /> SCROLL TO DISCOVER
         </a>
         <div className="hero-caption">
-          THE PHOENIX ASCENDING
-          <br />A STUDY IN REBIRTH & POSSIBILITY · AVP
+          CRIMSON MOON OVER THE MOUNTAIN TEMPLE
+          <br />A STUDY IN STILLNESS & WONDER · AVP
         </div>
       </section>
       <section className="section" id="curated">
