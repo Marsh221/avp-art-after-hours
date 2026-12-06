@@ -20,7 +20,7 @@ export default defineConfig({
   },
   vite: {
     // GitHub project Pages serves this repository beneath this path.
-    base: "/avp-art-after-hours/",
+    base: "/avp-website/",
     // Override the wrapper's default Cloudflare preset for static prerendering.
     plugins: [nitro({ preset: "node-server" })],
   },
