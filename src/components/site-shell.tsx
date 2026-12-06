@@ -24,18 +24,21 @@ export function Brand() {
     </Link>
   );
 }
-export function PayhipButton({ label = "Shop on Payhip" }: { label?: string }) {
-  if (!PAYHIP_STORE_URL)
+export const SHOP_LABEL = "Shop";
+
+/** Always-visible shop CTA: Payhip once its address is set, otherwise the shop page. */
+export function ShopButton({ label = SHOP_LABEL }: { label?: string }) {
+  if (PAYHIP_STORE_URL)
     return (
-      <Button variant="editorial" disabled title="The Payhip store link is coming soon">
-        {label} · SOON
+      <Button variant="editorial" asChild>
+        <a href={PAYHIP_STORE_URL} target="_blank" rel="noopener noreferrer">
+          {label} <ArrowUpRight />
+        </a>
       </Button>
     );
   return (
     <Button variant="editorial" asChild>
-      <a href={PAYHIP_STORE_URL} target="_blank" rel="noopener noreferrer">
-        {label} <ArrowUpRight />
-      </a>
+      <Link to="/shop">{label}</Link>
     </Button>
   );
 }
@@ -54,7 +57,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-3">
           <span className="hidden sm:inline-flex">
-            <PayhipButton label="SHOP ON PAYHIP" />
+            <ShopButton />
           </span>
           <Button
             variant="ghost"
@@ -85,7 +88,7 @@ export function SiteHeader() {
               {n.label}
             </Link>
           ))}
-          <PayhipButton label="Shop on Payhip" />
+          <ShopButton />
         </nav>
       )}
     </>
@@ -104,7 +107,7 @@ export function SiteFooter() {
         <div className="footer-links">
           <Link to="/explore">Explore the art</Link>
           <Link to="/services">Creative services</Link>
-          <Link to="/shop">Shop on Payhip</Link>
+          <Link to="/shop">Shop</Link>
           <Link to="/contact">
             Get in touch <ArrowUpRight className="inline size-3" />
           </Link>

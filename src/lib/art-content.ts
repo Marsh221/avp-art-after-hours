@@ -67,7 +67,7 @@ export const services = [
   "Creative campaign design",
 ];
 export const checkoutAvailable = false;
-/** Payhip storefront URL — the only store. Paste the full https:// address here; empty keeps shop buttons disabled. */
+/** Payhip storefront URL — the only store. Paste the full https:// address here; empty keeps the shop CTA on the shop page. */
 export const PAYHIP_STORE_URL: string = "";
 export const studioEmail = "art.visionaryy@gmail.com";
 export function pageHead(title: string, description: string, image?: string) {

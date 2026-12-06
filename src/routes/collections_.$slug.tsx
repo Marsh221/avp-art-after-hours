@@ -34,7 +34,7 @@ function Collection() {
           <p className="body-copy">{c.description}</p>
           <p className="art-meta my-6">CONCEPT ART · AVP STUDIO</p>
           <Link to="/shop" className="editorial-link">
-            Find editions on Payhip <ArrowUpRight className="size-4" />
+            Shop <ArrowUpRight className="size-4" />
           </Link>
           <div className="mt-8">
             <Button asChild variant="editorialOutline">
