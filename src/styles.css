@@ -172,7 +172,7 @@
 }
 .hero {
   min-height: 700px;
-  height: min(800px, 84svh);
+  height: min(720px, 80svh);
   position: relative;
   display: flex;
   align-items: center;
@@ -185,6 +185,8 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.05) saturate(1.04);
 }
 .hero:after {
   content: "";
